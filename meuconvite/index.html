@@ -19,6 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="/meuconvite/bufe.js?v=2026-11-18-r19b"></script>
+<script src="/meuconvite/molduras.js?v=2026-12-08-m2"></script>
 <style>
 :root{
   --ivory:#FAF7F2; --paper:#FFFFFF; --navy:#1C2536; --navy2:#2E3B54;
@@ -179,14 +180,14 @@ input.in:focus,textarea.in:focus{outline:none;border-color:var(--gold2);box-shad
   box-shadow:0 2px 4px rgba(40,30,15,.06),0 20px 40px rgba(40,30,15,.12),0 50px 80px -20px rgba(40,30,15,.25)}
 .inv .paper:before{content:"";position:absolute;inset:10px;border-radius:15px;border:1.5px solid transparent;background:var(--goldgrad) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .inv .paper:after{content:"";position:absolute;inset:16px;border-radius:11px;border:1px solid rgba(201,164,100,.35);pointer-events:none}
-.inv .paper.m-floral:before,.inv .paper.m-floral:after,.inv .paper.m-deco:before,.inv .paper.m-deco:after,.inv .paper.m-minimal:before,.inv .paper.m-minimal:after,
-.inv .paper.m-folhas:before,.inv .paper.m-folhas:after,.inv .paper.m-aquarela:before,.inv .paper.m-aquarela:after,.inv .paper.m-noite:before,.inv .paper.m-noite:after{display:none}
-.inv .paper.m-floral,.inv .paper.m-deco,.inv .paper.m-folhas{padding-top:64px;padding-bottom:48px}
-.inv .paper.m-noite{color:#F3EBDD}
-.inv .paper.m-noite h1,.inv .paper.m-noite .ttl-flat,.inv .paper.m-noite .guest{color:#FBF5EA}
-.inv .paper.m-noite .muted,.inv .paper.m-noite .info,.inv .paper.m-noite .quote,.inv .paper.m-noite p,.inv .paper.m-noite [style*="color"]{color:#DCD3C2 !important}
-.inv .paper.m-noite .eyebrow{color:#E6CC92 !important}
-.inv .paper.m-noite .note{background:rgba(255,255,255,.08);border-color:rgba(230,204,146,.35);color:#F3EBDD}
+.inv .paper.m-custom:before,.inv .paper.m-custom:after{display:none}
+.inv .paper.m-orn{padding-top:70px;padding-bottom:54px}
+.inv .paper.m-escura{color:#F3EBDD}
+.inv .paper.m-escura h1,.inv .paper.m-escura .ttl-flat,.inv .paper.m-escura .guest{color:#FBF5EA}
+.inv .paper.m-escura .muted,.inv .paper.m-escura .info,.inv .paper.m-escura .quote,.inv .paper.m-escura p,.inv .paper.m-escura [style*="color"]{color:#DCD3C2 !important}
+.inv .paper.m-escura .info .icon{stroke:#E6CC92}
+.inv .paper.m-escura .eyebrow{color:#E6CC92 !important}
+.inv .paper.m-escura .note{background:rgba(255,255,255,.08);border-color:rgba(230,204,146,.35);color:#F3EBDD}
 .molds{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}
 .mold{border:2px solid var(--line);border-radius:14px;padding:6px;background:#fff;cursor:pointer;text-align:center;font-size:12.5px;font-weight:600;color:var(--navy)}
 .mold i{display:block;aspect-ratio:3/4;border-radius:9px;background-size:100% 100%;margin-bottom:6px;box-shadow:0 2px 8px rgba(40,30,15,.12)}
@@ -296,7 +297,7 @@ input.in,textarea.in{-webkit-user-select:text;user-select:text;touch-action:mani
 
 <script>
 /* =================== CONFIG =================== */
-const VERSAO = "2026-11-18-r19-bufe";
+const VERSAO = "2026-12-08-molduras2";
 (async function autoAtualiza(){
   try {
     const r = await fetch(location.pathname + '?nocache=' + Date.now(), {cache:'no-store'});
@@ -404,61 +405,7 @@ const chamadaEvento = ev => tipoEvento(ev)==='casamento' ? 'Temos a honra de con
 function tituloEvento(ev){ const nomes=[ev.noivo1,ev.noivo2].filter(Boolean).join(' & '); return ev.titulo && ev.titulo!=='Nosso Casamento' ? ev.titulo : (tipoEvento(ev)==='casamento' ? (nomes?'Casamento de '+nomes:'Nosso Casamento') : TIPOS_EVENTO[tipoEvento(ev)]+(nomes?' de '+nomes:'')); }
 
 /* =================== MOLDURAS DO CONVITE =================== */
-const MOLDURAS = { classica:{nome:'Clássica dourada'}, floral:{nome:'Floral rosé'}, deco:{nome:'Art déco'}, minimal:{nome:'Minimalista'},
-  folhas:{nome:'Folhagens'}, aquarela:{nome:'Aquarela'}, noite:{nome:'Noite estrelada', escura:true} };
-
-const PALETAS_EVENTO = {
- casamento:['#9C7243','#FCF7ED','#EBD8B9','alianças'], aniversario:['#B54E74','#FFF8FC','#F4C9DD','balões'],
- '15anos':['#8559A5','#FCF6FF','#E8D3F4','estrelas'], formatura:['#2A5E68','#F4FAFA','#C1DCDC','capelo'],
- empresarial:['#245B89','#F5F8FC','#C6DAEF','geométrico'], cha_bebe:['#A06A46','#FFFBF3','#F1DEC3','nuvens'],
- batizado:['#8E7D46','#FFFEF7','#EDE6BF','cruz'], aniversario_infantil:['#C36C21','#FFFCF2','#F7DEA0','balões'],
- noivado:['#AA6275','#FFFAFC','#F1CED8','alianças'], bodas:['#967239','#FFFCF1','#EAD9AD','alianças'],
- cha_revelacao:['#8F688C','#FFFAFE','#F2D8E9','nuvens'], cha_panela:['#AD634D','#FFF9F5','#F1D4C5','flores'],
- comunhao:['#78834D','#FDFFF6','#E3E9BF','cruz'], crisma:['#A34D4D','#FFF8F7','#EECBC8','cruz'],
- religioso:['#6C6998','#FAF9FF','#DBD9EF','cruz'], confraternizacao:['#377E70','#F7FFFC','#C9E9DE','estrelas'],
- natal:['#A13D42','#FFFAF5','#EDD2BE','pinheiro'], reveillon:['#98702D','#FFFEF6','#F1DFAD','estrelas'],
- churrasco:['#AB572F','#FFFAF1','#EED8B5','geométrico'], festa_tematica:['#9262AA','#FFFAFF','#EAD3F0','estrelas'],
- show:['#A24B89','#FFF7FD','#EECBE6','notas'], palestra:['#2A737F','#F5FDFF','#CAE7EC','geométrico'],
- inauguracao:['#2D688A','#F5FBFF','#CCE3F0','geométrico'], beneficente:['#A94F6B','#FFF9FC','#F0D1DD','coração'],
- esportivo:['#378154','#F7FFF8','#CFEBD2','bola'], outro:['#726298','#FCFAFF','#DED5F1','estrelas']
-};
-const ESTILOS_CONVITE = ['Essencial','Arco elegante','Jardim','Celebração','Geometria','Medalhão'];
-for(const [tipo,p] of Object.entries(PALETAS_EVENTO)) ESTILOS_CONVITE.forEach((nome,j)=>{
- MOLDURAS[tipo+'_'+j]={nome,evento:tipo,estilo:j,paleta:p};
-});
-const modelosEvento = tipo => Object.entries(MOLDURAS).filter(([k,m])=>!m.evento || m.evento===tipo).sort((a,b)=>Number(!!b[1].evento)-Number(!!a[1].evento));
-const modeloPadrao = tipo => tipo+'_0';
-const modeloCompativel = (id,tipo) => MOLDURAS[id] && (!MOLDURAS[id].evento || MOLDURAS[id].evento===tipo);
-function modeloSVG(id,W,H){
- const m=MOLDURAS[id], [a,b,c,motivo]=m.paleta, j=m.estilo, u=W/440, n=x=>x*u;
- const rect=(x,y,w,h,stroke,r=0)=>`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="${n(r)}" fill="none" stroke="${stroke}" stroke-width="${n(1.6)}"/>`;
- let deco='';
- const line=(x1,y1,x2,y2)=>`<path d="M${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}" stroke="${a}" fill="none" stroke-width="${n(1.5)}"/>`;
- const dot=(x,y,r,col=c)=>`<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${col}"/>`;
- const motif=(x,y,scale=1)=>{
-  let art='';
-  if(motivo==='balões') art='<ellipse cx="-13" cy="-5" rx="10" ry="14"/><ellipse cx="11" cy="-10" rx="11" ry="15"/><path d="M-13 9Q-20 28 0 40M11 5Q22 26 0 40" fill="none"/>';
-  else if(motivo==='alianças') art='<circle cx="-10" cy="0" r="17" fill="none" stroke-width="4"/><circle cx="12" cy="0" r="17" fill="none" stroke-width="4"/>';
-  else if(motivo==='cruz') art='<path d="M-4-25H4V-5H20V3H4V25H-4V3H-20V-5H-4Z"/>';
-  else if(motivo==='capelo') art='<path d="M-30-8L0-22L30-8L0 6ZM-18 3V16Q0 28 18 16V3M29-8V22" fill="none" stroke-width="3"/>';
-  else if(motivo==='nuvens') art='<path d="M-25 12Q-40-4-20-12Q-16-34 6-23Q25-28 29-9Q45 13 22 15Z" fill="none" stroke-width="2"/><circle cx="-12" cy="28" r="3"/><circle cx="8" cy="29" r="3"/>';
-  else if(motivo==='pinheiro') art='<path d="M0-30L-14-12H-8L-23 8H-14L-30 27H30L14 8H23L8-12H14Z"/><path d="M0 27V38" stroke-width="5"/>';
-  else if(motivo==='notas') art='<path d="M-15 15V-20L20-27V8M-15-12L20-19" fill="none" stroke-width="4"/><ellipse cx="-23" cy="18" rx="9" ry="6"/><ellipse cx="12" cy="12" rx="9" ry="6"/>';
-  else if(motivo==='coração') art='<path d="M0 25C-60-10-17-45 0-20C17-45 60-10 0 25Z" fill="none" stroke-width="3"/>';
-  else if(motivo==='bola') art='<circle r="27" fill="none" stroke-width="2"/><path d="M0-13L13-4L8 12H-8L-13-4ZM0-13V-27M13-4L26-8M8 12L16 22M-8 12L-16 22M-13-4L-26-8" fill="none" stroke-width="2"/>';
-  else if(motivo==='flores') art='<circle r="9"/>'+Array.from({length:6},(_,i)=>`<ellipse cx="0" cy="-18" rx="8" ry="13" fill="none" transform="rotate(${i*60})"/>`).join('');
-  else art='<path d="M0-26L6-6L26 0L6 6L0 26L-6 6L-26 0L-6-6Z" fill="none" stroke-width="2"/>';
-  return `<g transform="translate(${n(x)},${n(y)}) scale(${u*scale})" fill="${a}" stroke="${a}" stroke-width="1.4">${art}</g>`;
- };
- const hh=H/u;
- if(j===0) deco=rect(16,16,408,hh-32,a,8)+rect(23,23,394,hh-46,c,4)+motif(220,48,.55);
- if(j===1) deco=`<path d="M${n(20)} ${H-n(20)}V${n(150)}Q${n(20)} ${n(20)} ${n(220)} ${n(20)}Q${n(420)} ${n(20)} ${n(420)} ${n(150)}V${H-n(20)}Z" fill="none" stroke="${a}" stroke-width="${n(2)}"/>`+motif(220,60,.6);
- if(j===2){deco=rect(18,18,404,hh-36,a,12);for(let i=0;i<6;i++)deco+=`<ellipse cx="${n(30+i*9)}" cy="${n(35+i*12)}" rx="${n(8)}" ry="${n(18)}" fill="${c}" transform="rotate(-40 ${n(30+i*9)} ${n(35+i*12)})"/>`;deco+=motif(390,hh-48,.6)+motif(48,48,.55);}
- if(j===3){deco=rect(15,15,410,hh-30,c,16);for(let i=0;i<42;i++){let x=12+(i*79)%415,y=i%2?hh-15-(i%6)*9:12+(i%6)*9;deco+=dot(x,y,1.5+i%3,i%2?a:c);}deco+=motif(56,50,.6)+motif(385,hh-50,.6);}
- if(j===4){deco=rect(18,18,404,hh-36,a)+rect(26,26,388,hh-52,c);for(let i=0;i<4;i++)deco+=line(18+i*9,65,65,18+i*9)+line(375,hh-18-i*9,422-i*9,hh-65);deco+=motif(220,48,.48);}
- if(j===5){deco=rect(16,16,408,hh-32,a,24)+dot(220,53,30,c)+motif(220,53,.62)+line(100,hh-30,340,hh-30);}
- return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${b}"/>${deco}</svg>`;
-}
+/* MOLDURAS, PALETAS_EVENTO, ESTILOS_CONVITE, modeloSVG e molduraSVG ficam em molduras.js */
 function galeriaModelos(tipo,atual){
  return `<div class="molds" role="group" aria-label="Modelos para ${esc(TIPOS_EVENTO[tipo])}">${modelosEvento(tipo).map(([k,m])=>`<button type="button" class="mold" data-mold="${k}" aria-pressed="${idMoldura(atual)===k}"><i style="background-image:url('${miniMoldura(k)}');height:180px;display:flex;flex-direction:column;justify-content:center;font-style:normal;text-align:center;color:${m.escura?'#F6E7BE':'#1C2536'};padding:24px 12px"><small style="font-size:9px">${esc(TIPOS_EVENTO[tipo])}</small><strong style="font:600 17px Georgia;margin:8px 0">Seu evento</strong><small style="font-size:8px">Data · Horário<br>Você está convidado</small></i>${esc(m.nome)}${m.evento?'':' · versátil'}</button>`).join('')}</div>`;
 }
@@ -475,56 +422,6 @@ function ligaModelos(root,tipoId,galId,initial){
  $('#'+tipoId,root).addEventListener('change',()=>{escolhido=modeloPadrao($('#'+tipoId,root).value);render();});render();return ()=>escolhido;
 }
 const idMoldura = id => MOLDURAS[id] ? id : 'classica';
-function molduraSVG(id, W, H){
-  if(MOLDURAS[id]?.evento) return modeloSVG(id,W,H);
-  const u = Math.min(W, H) / 440, n = v => +(v*u).toFixed(2);
-  let defs = `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8F6B34"/><stop offset=".35" stop-color="#D9B877"/><stop offset=".55" stop-color="#FBEFCB"/><stop offset=".8" stop-color="#C9A464"/><stop offset="1" stop-color="#7E5D2B"/></linearGradient>`;
-  let bg = '', body = '';
-  const quatro = g => `<g>${g}</g><g transform="translate(${W},0) scale(-1,1)">${g}</g><g transform="translate(0,${H}) scale(1,-1)">${g}</g><g transform="translate(${W},${H}) scale(-1,-1)">${g}</g>`;
-  const borda = (ins, cor, lw, rx=0) => `<rect x="${n(ins)}" y="${n(ins)}" width="${W-2*n(ins)}" height="${H-2*n(ins)}" rx="${n(rx)}" fill="none" stroke="${cor}" stroke-width="${n(lw)}"/>`;
-  const folha = (x, y, len, ang, cor) => `<path transform="translate(${n(x)},${n(y)}) rotate(${ang})" d="M0 0 Q${n(len/2)} ${n(-len/3.2)} ${n(len)} 0 Q${n(len/2)} ${n(len/3.2)} 0 0Z" fill="${cor}"/>`;
-  const flor = (x, y, r, c1, c2) => { let p=''; for(let i=0;i<6;i++) p+=`<ellipse cx="0" cy="${n(-r*.55)}" rx="${n(r*.42)}" ry="${n(r*.6)}" fill="${c1}" transform="rotate(${i*60})"/>`;
-    return `<g transform="translate(${n(x)},${n(y)})">${p}<circle r="${n(r*.45)}" fill="${c2}"/><path d="M${n(-r*.2)} 0 a${n(r*.2)} ${n(r*.2)} 0 1 1 ${n(r*.3)} ${n(r*.1)}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="${n(1.4)}"/></g>`; };
-  switch (id) {
-    case 'floral': {
-      bg = `<rect width="${W}" height="${H}" fill="#FFFCF8"/>`;
-      const c = folha(22,96,58,-62,'#9DB08B') + folha(96,22,58,-28,'#9DB08B') + folha(40,64,46,-80,'#B7C6A6') + folha(64,40,46,-10,'#B7C6A6') + folha(12,130,40,-95,'#8CA37A') + folha(130,12,40,5,'#8CA37A')
-        + flor(52,52,30,'#EDBFC3','#D98E98') + flor(100,30,17,'#F4D5D2','#E3A7AC') + flor(30,100,17,'#F4D5D2','#E3A7AC') + flor(86,78,10,'#F8E3DE','#EBB8B9');
-      body = borda(16,'url(#g)',1.6,12) + quatro(`<g transform="scale(1.2)">${c}</g>`); break; }
-    case 'deco': {
-      bg = `<rect width="${W}" height="${H}" fill="#FFFDF7"/>`;
-      const c = `<path d="M${n(14)} ${n(84)} V${n(14)} H${n(84)} M${n(26)} ${n(64)} V${n(26)} H${n(64)} M${n(38)} ${n(50)} V${n(38)} H${n(50)}" fill="none" stroke="url(#g)" stroke-width="${n(2.2)}"/><rect x="${n(30)}" y="${n(30)}" width="${n(6)}" height="${n(6)}" fill="url(#g)" transform="rotate(45 ${n(33)} ${n(33)})"/>`;
-      let fan = ''; for (let i=0;i<=8;i++){ const a=Math.PI*(i/8); fan += `<line x1="${W/2}" y1="${n(14)}" x2="${(W/2+Math.cos(a)*n(46)).toFixed(1)}" y2="${(n(14)+Math.sin(a)*n(46)).toFixed(1)}" stroke="url(#g)" stroke-width="${n(1.4)}"/>`; }
-      fan += `<path d="M${W/2-n(46)} ${n(14)} A${n(46)} ${n(46)} 0 0 0 ${W/2+n(46)} ${n(14)}" fill="none" stroke="url(#g)" stroke-width="${n(2)}"/>`;
-      body = borda(14,'url(#g)',2.4) + borda(22,'url(#g)',1) + quatro(`<g transform="scale(1.1)">${c}</g>`) + fan + `<g transform="translate(0,${H}) scale(1,-1)">${fan}</g>`; break; }
-    case 'minimal': {
-      bg = `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-      const d = (y) => `<rect x="${W/2-n(6)}" y="${y-n(6)}" width="${n(12)}" height="${n(12)}" fill="#fff" stroke="#2B2B2B" stroke-width="${n(1.2)}" transform="rotate(45 ${W/2} ${y})"/>`;
-      body = borda(18,'#2B2B2B',1.2) + d(n(18)) + d(H-n(18)); break; }
-    case 'folhas': {
-      bg = `<rect width="${W}" height="${H}" fill="#FBFAF5"/>`;
-      let ramo = `<path d="M${n(-4)} ${n(190)} Q${n(26)} ${n(26)} ${n(190)} ${n(-4)}" fill="none" stroke="#6E8B69" stroke-width="${n(2.6)}"/>`;
-      for (let i=1;i<=9;i++){ const t=i/10, x=(1-t)*(1-t)*-4+2*(1-t)*t*26+t*t*190, y=(1-t)*(1-t)*190+2*(1-t)*t*26+t*t*-4;
-        const ang = -90 + t*90; ramo += folha(x,y,34-i,ang-(i%2?55:-55)+(i%2?0:180),i%3?'#7F9C79':'#9DB693'); }
-      ramo = `<g transform="scale(1.15)">${ramo}</g>`;
-      body = borda(16,'#A9B8A0',1.4,10) + ramo + `<g transform="translate(${W},${H}) scale(-1,-1)">${ramo}</g>`; break; }
-    case 'aquarela': {
-      bg = `<rect width="${W}" height="${H}" fill="#FFFFFF"/>`;
-      const bl = (id2, cor) => `<radialGradient id="${id2}"><stop offset="0" stop-color="${cor}" stop-opacity=".95"/><stop offset=".55" stop-color="${cor}" stop-opacity=".45"/><stop offset="1" stop-color="${cor}" stop-opacity="0"/></radialGradient>`;
-      defs += bl('a1','#F6C9B5') + bl('a2','#CDBEE8') + bl('a3','#F2B8C6') + bl('a4','#BFE0DA');
-      const b = (x,y,r,f) => `<circle cx="${x}" cy="${y}" r="${n(r)}" fill="url(#${f})"/>`;
-      let lados=''; const passo=n(260); for (let y=n(220), k=0; y<H-n(180); y+=passo, k++) lados += b(k%2?W+n(10):-n(10), y, 95, ['a4','a1','a2','a3'][k%4]);
-      body = b(n(20),n(20),190,'a1') + b(n(150),n(-20),110,'a3') + b(W-n(20),n(30),180,'a2') + b(n(20),H-n(30),180,'a2') + b(W-n(20),H-n(20),190,'a3') + b(W-n(150),H+n(20),110,'a4') + lados + borda(16,'url(#g)',1.2,12); break; }
-    case 'noite': {
-      defs += `<linearGradient id="nb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22304A"/><stop offset="1" stop-color="#0F1522"/></linearGradient>`;
-      bg = `<rect width="${W}" height="${H}" fill="url(#nb)"/>`;
-      let st=''; let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
-      const qt = Math.round(W*H/ (6000*u*u)); for (let i=0;i<qt;i++) st += `<circle cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*H).toFixed(1)}" r="${(n(0.6)+rnd()*n(1.4)).toFixed(2)}" fill="#F6E7BE" opacity="${(0.25+rnd()*0.55).toFixed(2)}"/>`;
-      body = st + borda(14,'url(#g)',2.4,14) + borda(22,'url(#g)',1,10); break; }
-    default: return '';
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs}</defs>${bg}${body}</svg>`;
-}
 function miniMoldura(id){ const W=120, H=160;
   if (idMoldura(id)==='classica') return svgURL(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8F6B34"/><stop offset=".5" stop-color="#F6E7BE"/><stop offset="1" stop-color="#8F6B34"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFEFB"/><stop offset="1" stop-color="#F5ECDC"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#b)"/><rect x="5" y="5" width="${W-10}" height="${H-10}" rx="5" fill="none" stroke="url(#g)" stroke-width="1.6"/><rect x="9" y="9" width="${W-18}" height="${H-18}" rx="3" fill="none" stroke="#C9A464" stroke-opacity=".5" stroke-width=".8"/></svg>`);
   return svgURL(molduraSVG(id, W, H)); }
@@ -532,6 +429,7 @@ const svgURL = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s
 function aplicaMoldura(el, id){
   if (!el) return; id = idMoldura(id);
   [...el.classList].filter(c=>c.startsWith('m-')).forEach(c=>el.classList.remove(c)); el.classList.add('m-'+id);
+  if (id !== 'classica') el.classList.add('m-custom'); if (MOLDURAS[id].escura) el.classList.add('m-escura'); if (MOLDURAS[id].pad) el.classList.add('m-orn');
   if (id === 'classica') { el.style.background=''; return; }
   const pinta = () => { const w=el.offsetWidth, h=el.offsetHeight; if (w && h) el.style.background = `url("${svgURL(molduraSVG(id,w,h))}") 0 0/100% 100% no-repeat`; };
   pinta();
@@ -935,8 +833,8 @@ async function gerarCartaoM(ev, cv, token){
   const nomes = temNomes(ev) ? [ev.noivo1,ev.noivo2].filter(Boolean).join(' & ') : '';
   const en=estiloNome(ev), nomeFont=`${en.italico?'italic ':''}${en.negrito?'700':'400'} ${120*en.tamanho/100}px ${FONTES_NOME[en.fonte]}`;
   const B=[]; const T=(t,font,color,lh)=>{ x.font=font; quebra(x,t,W-2*M).forEach(l=>B.push({l,font,color:C(color),lh})); }; const G=h=>B.push({gap:h});
-  const enfeite = ['floral','deco','folhas'].includes(mid);
-  G(mid==='floral'?210:enfeite?170:70);
+  const enfeite = !!MOLDURAS[mid].pad;
+  G(enfeite?200:70);
   const FD=360; if (foto) { B.push({foto:true,lh:FD+40}); } else G(10);
   T(chamadaEvento(ev).toUpperCase(),'600 22px Inter, sans-serif','#8F6B34',40);
   if (nomes) { x.font=nomeFont; quebra(x,nomes,W-2*M).forEach(l=>B.push({l,font:nomeFont,lh:150*en.tamanho/100,nome:true})); }
@@ -952,7 +850,7 @@ async function gerarCartaoM(ev, cv, token){
   T('Apresente este QR Code na recepção','600 26px Inter, sans-serif','#1C2536',38);
   if (ev.mensagem){ G(10); T(ev.mensagem,'italic 500 36px "Cormorant Garamond", serif','#2E3B54',48); }
   G(8); T('Pessoal e intransferível — válido para uma única entrada.','22px Inter, sans-serif','#625B53',34);
-  G(mid==='floral'?210:enfeite?170:80);
+  G(enfeite?200:80);
   c.height = B.reduce((s,b)=>s+(b.gap||b.lh),0);
   const H=c.height;
   if (mid === 'classica') {  const bg=x.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#FFFEFB'); bg.addColorStop(1,'#F5ECDC'); x.fillStyle=bg; x.fillRect(0,0,W,H);}
